@@ -25,6 +25,29 @@ class HaruThemePlugin implements HasTheme
                 : '';
         });
 
+        if (in_array($panel->getId(), ['admin', 'server'], true)) {
+            $panel->renderHook(PanelsRenderHook::SIDEBAR_NAV_START, function () {
+                if (!app(ThemeService::class)->isActive($this->getId())) {
+                    return '';
+                }
+
+                return view('haru-theme::workspace-links', [
+                    'serversUrl' => ListServers::getUrl(panel: 'app'),
+                ]);
+            });
+
+            $panel->renderHook(PanelsRenderHook::PAGE_HEADER_HEADING_BEFORE, function () use ($panel) {
+                if (!app(ThemeService::class)->isActive($this->getId())) {
+                    return '';
+                }
+
+                return view('haru-theme::workspace-heading', [
+                    'panelId' => $panel->getId(),
+                    'server' => $panel->getId() === 'server' ? Filament::getTenant() : null,
+                ]);
+            });
+        }
+
         if ($panel->getId() !== 'app') {
             return;
         }
