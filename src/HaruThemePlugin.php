@@ -26,6 +26,12 @@ class HaruThemePlugin implements HasTheme
         });
 
         if (in_array($panel->getId(), ['admin', 'server'], true)) {
+            $panel->renderHook(PanelsRenderHook::HEAD_END, function () {
+                return app(ThemeService::class)->isActive($this->getId())
+                    ? view('haru-theme::workspace-styles')
+                    : '';
+            });
+
             $panel->renderHook(PanelsRenderHook::SIDEBAR_NAV_START, function () {
                 if (!app(ThemeService::class)->isActive($this->getId())) {
                     return '';

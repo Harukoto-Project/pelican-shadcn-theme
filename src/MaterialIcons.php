@@ -22,6 +22,12 @@ class MaterialIcons
         $path = plugin_path('haru-theme', 'resources', 'icons', 'material.generated.json');
         $this->icons ??= is_file($path) ? json_decode(file_get_contents($path), true, flags: JSON_THROW_ON_ERROR) : [];
 
-        return isset($this->icons[$name]) ? new HtmlString($this->icons[$name]) : $icon;
+        if (!isset($this->icons[$name])) {
+            return $icon;
+        }
+
+        $svg = str_replace('<svg viewBox=', '<svg width="24" height="24" viewBox=', $this->icons[$name]);
+
+        return new HtmlString($svg);
     }
 }
