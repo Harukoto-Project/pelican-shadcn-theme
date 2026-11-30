@@ -3,6 +3,7 @@
 namespace Harukoto\HaruTheme;
 
 use App\Contracts\Plugins\HasTheme;
+use App\Enums\CustomizationKey;
 use App\Filament\App\Resources\Servers\Pages\ListServers;
 use App\Services\Helpers\ThemeService;
 use Filament\Facades\Filament;
@@ -25,11 +26,16 @@ class HaruThemePlugin implements HasTheme
                 : '';
         });
 
+        $panel->renderHook(PanelsRenderHook::HEAD_END, function () {
+            return app(ThemeService::class)->isActive($this->getId())
+                ? view('haru-theme::panel-styles')
+                : '';
+        });
+
         if (in_array($panel->getId(), ['admin', 'server'], true)) {
-            $panel->renderHook(PanelsRenderHook::HEAD_END, function () {
+            $panel->topbar(function (): bool {
                 return app(ThemeService::class)->isActive($this->getId())
-                    ? view('haru-theme::workspace-styles')
-                    : '';
+                    || in_array(user()?->getCustomization(CustomizationKey::TopNavigation), ['topbar', 'mixed', true], true);
             });
 
             $panel->renderHook(PanelsRenderHook::SIDEBAR_NAV_START, function () {
@@ -39,17 +45,6 @@ class HaruThemePlugin implements HasTheme
 
                 return view('haru-theme::workspace-links', [
                     'serversUrl' => ListServers::getUrl(panel: 'app'),
-                ]);
-            });
-
-            $panel->renderHook(PanelsRenderHook::PAGE_HEADER_HEADING_BEFORE, function () use ($panel) {
-                if (!app(ThemeService::class)->isActive($this->getId())) {
-                    return '';
-                }
-
-                return view('haru-theme::workspace-heading', [
-                    'panelId' => $panel->getId(),
-                    'server' => $panel->getId() === 'server' ? Filament::getTenant() : null,
                 ]);
             });
         }

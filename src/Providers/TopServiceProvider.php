@@ -61,5 +61,12 @@ class TopServiceProvider extends ServiceProvider
                 $view->setPath($path);
             }
         });
+
+        $this->app['view']->creator('filament.components.server-small-data-block', function (View $view) use ($views): void {
+            $path = $views . DIRECTORY_SEPARATOR . 'server-stat.blade.php';
+            if (is_file($path) && app(ThemeService::class)->isActive('haru-theme')) {
+                $view->setPath($path);
+            }
+        });
     }
 }

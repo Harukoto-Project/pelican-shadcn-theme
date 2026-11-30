@@ -1,6 +1,5 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
-@import "../styles/panel.css";
 
 @source "../frontend";
 @source "../views";
@@ -25,34 +24,6 @@
     --color-destructive: var(--haru-destructive);
 }
 
-:where(.fi-body:has([data-haru-theme])) {
-    --haru-card: #fff;
-    --haru-foreground: #27272a;
-    --haru-muted: #f4f4f5;
-    --haru-muted-foreground: #52525b;
-    --haru-border: #e4e4e7;
-    --haru-input: #d4d4d8;
-    --haru-ring: #71717a;
-    --haru-primary: #27272a;
-    --haru-primary-foreground: #fafafa;
-    --haru-destructive: #b91c1c;
-    --haru-topbar: #fafafa;
-}
-
-:where(.dark) :where(.fi-body:has([data-haru-theme])) {
-    --haru-card: #27272a;
-    --haru-foreground: #f4f4f5;
-    --haru-muted: #3f3f46;
-    --haru-muted-foreground: #d4d4d8;
-    --haru-border: #3f3f46;
-    --haru-input: #71717a;
-    --haru-ring: #a1a1aa;
-    --haru-primary: #f4f4f5;
-    --haru-primary-foreground: #27272a;
-    --haru-destructive: #fca5a5;
-    --haru-topbar: #18181b;
-}
-
 @layer utilities {
     @scope ([data-haru-top], [data-haru-menu], [data-haru-navigation]) {
         @tailwind utilities source(none);
@@ -61,84 +32,4 @@
 
 :is([data-haru-top], [data-haru-menu], [data-haru-navigation]) .MuiSvgIcon-root {
     font-size: 1rem;
-}
-
-.fi-body:has([data-haru-top]) {
-    --topbar-height: 2.75rem;
-
-    .fi-topbar {
-        column-gap: 0.75rem;
-        border-block-end: 1px solid var(--haru-border);
-        background: var(--haru-topbar);
-        color: var(--haru-foreground);
-        box-shadow: none;
-    }
-
-    .fi-topbar-start {
-        display: flex;
-        min-width: 0;
-        margin-inline-end: 0;
-        gap: 0.75rem;
-    }
-
-    .fi-topbar-start .fi-logo {
-        margin-inline-start: 0;
-        max-height: 1.25rem;
-        max-width: min(24vw, 9rem);
-        overflow: hidden;
-        color: inherit;
-        font-size: 0.875rem;
-        line-height: 1.25rem;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    .fi-topbar-end {
-        column-gap: 0.5rem;
-    }
-
-    [data-haru-navigation][hidden] {
-        display: inline-flex;
-        flex-shrink: 0;
-        border-inline-start: 1px solid var(--haru-border);
-        padding-inline-start: 0.75rem;
-    }
-}
-
-.fi-page:has([data-haru-top]) :is(.fi-page-header-main-ctn, .fi-page-content) {
-    gap: 0.75rem;
-}
-
-.fi-page:has([data-haru-top]) .fi-header {
-    min-height: 2.5rem;
-    padding: 0.375rem 0.75rem;
-    border: 1px solid var(--haru-border);
-    border-radius: 0.375rem;
-    background: var(--haru-card);
-    gap: 0.5rem;
-}
-
-.fi-page:has([data-haru-top]) .fi-header-heading {
-    color: var(--haru-foreground);
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-}
-
-@media (width <= 30rem) {
-    .fi-body:has([data-haru-top]) {
-        .fi-topbar {
-            padding-inline: 0.75rem;
-        }
-
-        .fi-topbar-start > a:has(.fi-logo),
-        .fi-topbar-start > .fi-logo {
-            display: none;
-        }
-
-        [data-haru-navigation][hidden] {
-            border-inline-start: 0;
-            padding-inline-start: 0;
-        }
-    }
 }
