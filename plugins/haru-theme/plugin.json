@@ -1,0 +1,11 @@
+{
+    "id": "haru-theme",
+    "name": "Haru Theme",
+    "author": "Harukoto",
+    "version": "0.1.0",
+    "description": "A theme for Pelican Panel.",
+    "category": "theme",
+    "namespace": "Harukoto\\HaruTheme",
+    "class": "HaruThemePlugin",
+    "api_version": 1
+}

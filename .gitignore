@@ -1,0 +1,6 @@
+/.local/
+/package-lock.json
+node_modules/
+.env
+.env.*
+material.generated.json
