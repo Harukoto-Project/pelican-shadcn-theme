@@ -40,4 +40,4 @@ Windows x64, Git, Composer, pnpm, 그리고 Node.js 24 LTS 또는 22.12 이상�
 
 ## 라이선스
 
-[Apache License 2.0](LICENSE). `components/ui`에서 shadcn/ui를 기반으로 작성된 코드에는 해당 [MIT 라이선스](LICENSE-shadcn-ui)가 적용됩니다.
+[Apache License 2.0](LICENSE). `components/ui`에서 shadcn/ui를 기반으로 작성된 코드에는 해당 [MIT 라이선스](LICENSE-shadcn-ui)가 적용됩니다. 번들 SVG는 MUI가 배포하는 Google Material Icons에서 가져왔습니다. [MUI 라이선스](LICENSE-mui-icons)

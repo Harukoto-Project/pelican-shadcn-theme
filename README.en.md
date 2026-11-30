@@ -40,4 +40,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to submit changes.
 
 ## License
 
-[Apache License 2.0](LICENSE). Code derived from shadcn/ui in `components/ui` is covered by its [MIT license](LICENSE-shadcn-ui).
+[Apache License 2.0](LICENSE). Code derived from shadcn/ui in `components/ui` is covered by its [MIT license](LICENSE-shadcn-ui). The bundled SVGs come from MUI's distribution of Google Material Icons. [MUI license](LICENSE-mui-icons)

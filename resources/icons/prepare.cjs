@@ -16,4 +16,6 @@ for (const name of new Set(Object.values(map))) {
 
 writeFileSync(join(__dirname, "material.generated.json"), JSON.stringify(
   Object.fromEntries(Object.entries(map).map(([original, name]) => [original, icons.get(name)])),
-))
+  null,
+  2,
+) + "\n")

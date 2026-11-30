@@ -40,4 +40,4 @@ Windows x64、Git、Composer、pnpm、Node.js 24 LTS または 22.12 以降の 2
 
 ## ライセンス
 
-[Apache License 2.0](LICENSE)。`components/ui` の shadcn/ui 由来のコードには [MIT ライセンス](LICENSE-shadcn-ui) が適用されます。
+[Apache License 2.0](LICENSE)。`components/ui` の shadcn/ui 由来のコードには [MIT ライセンス](LICENSE-shadcn-ui) が適用されます。同梱の SVG は Google Material Icons を元にした MUI の配布物から生成しています。 [MUI のライセンス](LICENSE-mui-icons)
