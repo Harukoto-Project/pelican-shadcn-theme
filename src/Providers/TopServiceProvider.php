@@ -63,6 +63,20 @@ class TopServiceProvider extends ServiceProvider
 
         $views = plugin_path('haru-theme', 'resources', 'views');
 
+        $this->app['view']->creator([
+            'filament-panels::components.sidebar.item',
+            'filament-panels::components.topbar.item',
+        ], function (View $view): void {
+            $icons = app(MaterialIcons::class);
+            $data = $view->getData();
+
+            foreach (['icon', 'activeIcon'] as $prop) {
+                if ($icon = $icons->navigationIcon($data[$prop] ?? null)) {
+                    $view->with($prop, $icon);
+                }
+            }
+        });
+
         $this->app['view']->creator('docs.api-index', function (View $view) use ($views): void {
             $path = $views . DIRECTORY_SEPARATOR . 'api-index.blade.php';
             if (is_file($path) && app(ThemeService::class)->isActive('haru-theme')) {

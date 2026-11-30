@@ -3,10 +3,26 @@
 namespace Harukoto\HaruTheme;
 
 use App\Services\Helpers\ThemeService;
+use BackedEnum;
+use Filament\Support\Contracts\ScalableIcon;
+use Filament\Support\Enums\IconSize;
+use Illuminate\Support\HtmlString;
 
 class MaterialIcons
 {
     private ?array $icons = null;
+
+    public function navigationIcon(mixed $icon): ?HtmlString
+    {
+        $name = match (true) {
+            $icon instanceof ScalableIcon => $icon->getIconForSize(IconSize::Large),
+            $icon instanceof BackedEnum => $icon->value,
+            default => $icon,
+        };
+        $svg = is_string($name) ? $this->svg($name) : null;
+
+        return $svg === null ? null : new HtmlString($svg);
+    }
 
     public function svg(string $name): ?string
     {
