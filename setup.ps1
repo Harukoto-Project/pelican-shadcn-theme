@@ -86,14 +86,10 @@ if (!(Test-Path "$panel/database/database.sqlite")) {
     New-Item -ItemType File "$panel/database/database.sqlite" | Out-Null
 }
 
-$themeSource = Join-Path $PSScriptRoot 'plugins/haru-theme'
 $themeTarget = Join-Path $panel 'plugins/haru-theme'
 New-Item -ItemType Directory -Force $themeTarget | Out-Null
 if (!(Test-Path "$themeTarget/plugin.json")) {
-    Copy-Item "$themeSource/plugin.json" $themeTarget
-}
-if (!(Test-Path "$themeTarget/src")) {
-    New-Item -ItemType Junction -Path "$themeTarget/src" -Target "$themeSource/src" | Out-Null
+    Copy-Item (Join-Path $PSScriptRoot 'plugin.json') $themeTarget
 }
 $previousPath = $env:Path
 $previousComposerHome = $env:COMPOSER_HOME

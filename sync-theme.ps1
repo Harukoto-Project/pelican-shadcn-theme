@@ -4,10 +4,20 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$source = Join-Path $PSScriptRoot 'plugins/haru-theme'
+$source = $PSScriptRoot
 $target = Join-Path $Panel 'plugins/haru-theme'
-$npm = Join-Path (Split-Path $NodePath) 'npm.cmd'
-$packageFiles = 'package.json', 'package-lock.json', 'tsconfig.json'
+$packageFiles = 'package.json', 'pnpm-lock.yaml', 'tsconfig.json'
+
+$targetSrc = Join-Path $target 'src'
+$sourceSrc = Join-Path $source 'src'
+$legacySrc = Join-Path $source 'plugins/haru-theme/src'
+$existingSrc = Get-Item -LiteralPath $targetSrc -Force -ErrorAction SilentlyContinue
+if ($existingSrc.LinkType -eq 'Junction' -and $existingSrc.Target -eq $legacySrc) {
+    [IO.Directory]::Delete($targetSrc)
+}
+if (!(Test-Path -LiteralPath $targetSrc)) {
+    New-Item -ItemType Junction -Path $targetSrc -Target $sourceSrc | Out-Null
+}
 
 foreach ($directory in 'resources', 'lang') {
     $destination = Join-Path $target $directory
@@ -18,10 +28,10 @@ foreach ($file in $packageFiles) {
     Copy-Item (Join-Path $source $file) $target -Force
 }
 
-$lockHash = (Get-FileHash (Join-Path $source 'package-lock.json')).Hash
-$stamp = Join-Path $target 'node_modules/.haru-lock'
+$lockHash = (Get-FileHash (Join-Path $source 'pnpm-lock.yaml')).Hash
+$stamp = Join-Path $target 'node_modules/.haru-pnpm-lock'
 if (!(Test-Path $stamp) -or (Get-Content $stamp -Raw).Trim() -ne $lockHash) {
-    & $npm ci --prefix $target --no-audit --no-fund
+    & pnpm.cmd --dir $target install --ignore-workspace --frozen-lockfile
     if ($LASTEXITCODE -ne 0) {
         throw 'Could not install Haru Theme frontend dependencies.'
     }

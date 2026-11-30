@@ -8,21 +8,20 @@ A compact theme for Pelican Panel. The signed-in server list uses shadcn/ui, wit
 
 ## Panel installation
 
-The target version is **Pelican Panel v1.0.0-rc.4**. The Panel build environment needs Node.js 24 LTS, npm, and Yarn.
+The target version is **Pelican Panel v1.0.0-rc.4**. The Panel build environment needs Node.js 24 LTS, pnpm, and Yarn. Place the contents of the repository, including `plugin.json`, `package.json`, `pnpm-lock.yaml`, `src/`, and `resources/`, in the Panel's `plugins/haru-theme/` directory.
 
 ```bash
-cp -R plugins/haru-theme /var/www/pelican/plugins/
 cd /var/www/pelican
-npm ci --prefix plugins/haru-theme
+pnpm --dir plugins/haru-theme install --ignore-workspace --frozen-lockfile
 node plugins/haru-theme/resources/icons/prepare.cjs
 php artisan p:plugin:install haru-theme
 ```
 
-Adjust the Panel path for your installation. After installing, select **Haru Theme** in the user menu or the admin theme settings. After updating the theme files, refresh the npm dependencies and icons, then run `yarn build` from the Panel root. [Official Pelican plugin guide](https://pelican.dev/docs/panel/advanced/plugins/)
+Adjust the Panel path for your installation. If you imported the theme through the admin UI, install its dependencies and generate icons before clicking Install. The Panel build requires these dependencies to resolve `react-dom/client`. After installing, select **Haru Theme** in the user menu or the admin theme settings. When updating an installed theme, refresh its dependencies and icons, then run `yarn build` from the Panel root. [Official Pelican plugin guide](https://pelican.dev/docs/panel/advanced/plugins/)
 
 ## Local development
 
-You need Windows x64, Git, Composer, and Node.js 24 LTS or Node.js 22.12+ on the 22.x line.
+You need Windows x64, Git, Composer, pnpm, and Node.js 24 LTS or Node.js 22.12+ on the 22.x line.
 
 ```powershell
 .\setup.ps1
@@ -32,9 +31,9 @@ You need Windows x64, Git, Composer, and Node.js 24 LTS or Node.js 22.12+ on the
 
 Open the [local Panel](http://127.0.0.1:8080). Use `.\setup.ps1 -NodePath 'C:\path\to\node.exe'` to specify the Node.js binary. The Panel, PHP, dependencies, and SQLite database are stored in `.local`.
 
-- Edit the server list and navigation in [ServersTop.tsx](plugins/haru-theme/resources/frontend/pages/ServersTop.tsx) and [TopNavigation.tsx](plugins/haru-theme/resources/frontend/components/servers/TopNavigation.tsx).
-- Edit the shared palette and components in [theme.css](plugins/haru-theme/resources/css/theme.css) and [panel.css](plugins/haru-theme/resources/styles/panel.css), and icon mappings in [material-map.json](plugins/haru-theme/resources/icons/material-map.json).
-- Run `.\dev.ps1 Build` to sync files, install npm dependencies as needed, generate icons, and run Vite. Reload the Panel afterward.
+- Edit the server list and navigation in [ServersTop.tsx](resources/frontend/pages/ServersTop.tsx) and [TopNavigation.tsx](resources/frontend/components/servers/TopNavigation.tsx).
+- Edit the shared palette and components in [theme.css](resources/css/theme.css) and [panel.css](resources/styles/panel.css), and icon mappings in [material-map.json](resources/icons/material-map.json).
+- Run `.\dev.ps1 Build` to sync files, install dependencies with pnpm as needed, generate icons, and run Vite. Reload the Panel afterward.
 - When editing `plugin.json`, apply the changes to `.local/panel/plugins/haru-theme/plugin.json` and preserve Pelican's `meta` data.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how to submit changes.

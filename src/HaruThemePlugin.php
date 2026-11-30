@@ -19,6 +19,12 @@ class HaruThemePlugin implements HasTheme
 
     public function register(Panel $panel): void
     {
+        $panel->renderHook(PanelsRenderHook::BODY_START, function (): string {
+            return app(ThemeService::class)->isActive($this->getId())
+                ? '<span hidden data-haru-theme></span>'
+                : '';
+        });
+
         if ($panel->getId() !== 'app') {
             return;
         }
@@ -63,8 +69,6 @@ class HaruThemePlugin implements HasTheme
 
     public function getThemeRenderHooks(): array
     {
-        return [
-            PanelsRenderHook::BODY_START => fn (): string => '<span hidden data-haru-theme></span>',
-        ];
+        return [];
     }
 }

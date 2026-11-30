@@ -5,7 +5,7 @@ IssueとPull Requestを歓迎します。
 ## 開発環境
 
 - Windows x64
-- PHP 8.4、Composer、Node.js 24 LTS または Node.js 22.12 以降の 22 系
+- PHP 8.4、Composer、pnpm、Node.js 24 LTS または Node.js 22.12 以降の 22 系
 
 ## 提出前の確認
 

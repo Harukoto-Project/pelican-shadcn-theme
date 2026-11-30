@@ -62,6 +62,12 @@
         color: var(--haru-foreground);
     }
 
+    .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+        border-inline-start: 2px solid var(--haru-ring);
+        padding-inline-start: 0.5rem;
+        font-weight: 600;
+    }
+
     :is(.fi-page-header-main-ctn, .fi-page-content, .fi-page-main, .fi-simple-page-content) {
         gap: 0.875rem;
     }
@@ -77,6 +83,20 @@
         border-radius: var(--haru-radius);
         background: var(--haru-card);
         gap: 0.5rem;
+    }
+
+    &:is(.fi-panel-admin, .fi-panel-server) {
+        --haru-radius: 0.5rem;
+
+        .fi-header {
+            min-height: 3rem;
+            padding-inline: 1rem;
+            border-inline-start: 3px solid var(--haru-ring);
+        }
+
+        .fi-ta-header-toolbar {
+            background: var(--haru-hover);
+        }
     }
 
     :is(.fi-header-heading, .fi-simple-header-heading) {
